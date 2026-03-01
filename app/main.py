@@ -21,14 +21,14 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 #    1.1 — GET /
 @app.get("/")
 async def root():
-    """   1.1 — приветственный JSON"""
+
     return {"message": "Добро пожаловать в моё приложение FastAPI!"}
 
 
 #    1.2 — GET /html
 @app.get("/html")
 async def read_html():
-    """   1.2 — возвращает HTML-страницу"""
+
     return FileResponse("static/index.html")
 
 
@@ -50,21 +50,21 @@ current_user = User(name="Иван Иванов", id=1)
 
 @app.get("/users")
 async def get_users():
-    """   1.4 — возвращает данные пользователя"""
+
     return current_user
 
 
 #    1.5  POST /user
 @app.post("/user")
 async def check_adult(user: UserWithAge):
-    """   1.5 — добавляет поле is_adult"""
+
     return {"name": user.name, "age": user.age, "is_adult": user.age >= 18}
 
 
 #    2.1  POST /feedback
 @app.post("/feedback")
 async def submit_feedback(feedback: Feedback):
-    """   2.1 — сохраняет отзыв"""
+
     add_feedback(feedback.name, feedback.message)
     return {"message": f"Feedback received. Thank you, {feedback.name}."}
 
